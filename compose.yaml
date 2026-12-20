@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: 'postgres:16'
+    environment:
+      - 'POSTGRES_DB=kyc_db'
+      - 'POSTGRES_USER=kyc_user'
+      - 'POSTGRES_PASSWORD=kyc_pass123'
+    ports:
+      - '5432:5432'
+    volumes:
+      - kyc_pgdata:/var/lib/postgresql/data
+
+volumes:
+  kyc_pgdata:
